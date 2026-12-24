@@ -8,11 +8,6 @@ setopt dotglob      # include hidden files in expansion and completion
 setopt extendedglob # treat '#', '~', and '^' as part of patterns
 setopt nomatch      # print an error if no filename matches pattern
 
-# directory stack options
-setopt autopushd       # make cd push the old directory onto the dir stack
-setopt pushdignoredups # do not push copies of the same dir onto the dir stack
-setopt pushdsilent     # do not print the dir stack after pushd or popd
-
 # disable beeping
 unsetopt beep
 unsetopt histbeep
@@ -188,28 +183,12 @@ zstyle ':completion:*:*:git:*' script ~/dotfiles/zsh/extensions/git-completion.b
 if (( ${+aliases[run-help]} )); then
   unalias run-help
 fi
-alias help=run-help
+alias help='run-help'
 
 # use gvim on fedora
 if [[ $OSTYPE =~ "linux"* ]]; then
   alias vim='gvim -v'
 fi
-
-# open the notebook dir
-alias notes="$VISUAL ~/notebook/inbox.md -c 'cd ~/notebook'"
-alias todos="$VISUAL ~/notebook/todo.md -c 'cd ~/notebook'"
-
-# refresh watch every second; work with aliases
-alias watch='watch -n 1 '
-
-# directory stack
-alias dirs='dirs -v'
-for i in {0..9}; do
-  alias d${i}="cd +${i}"
-done
-
-# disable colors in tldr
-alias tldr='NO_COLOR=true tldr'
 
 # disable colors in github cli
 alias gh='NO_COLOR=true gh'
@@ -222,16 +201,12 @@ alias yq='yq --no-colors'
 
 # use gnu ls on macOS (bsd ls does not have --group-directories-first)
 if [[ $OSTYPE =~ "darwin"* ]]; then
-  alias l='gls -lhA --color=auto --group-directories-first'
-  alias ll='gls -lh --color=auto --group-directories-first'
   alias ls='gls --color=auto --group-directories-first'
 else
-  alias l='ls -lhA --color=auto --group-directories-first'
-  alias ll='ls -lh --color=auto --group-directories-first'
   alias ls='ls --color=auto --group-directories-first'
 fi
 
-# python3
+# default python to python3
 if [[ $OSTYPE =~ "darwin"* ]]; then
   alias python="$HOMEBREW_PREFIX/bin/python3"
   alias pip="$HOMEBREW_PREFIX/bin/pip3"
@@ -243,20 +218,7 @@ alias rg='rg -g="!tags" -g="!*.tags" -g="!.git/**" -g="!**/bin/**" -g="!**/vendo
 # git
 alias git='noglob git'
 
-# kubernetes
-alias  k='kubectl'
-alias kg='kubectl get'
-alias kd='kubectl describe'
-
-# list all resources in a namespace
-alias kgall="kubectl get --show-kind --show-labels \$(kubectl api-resources --namespaced=true -o name | grep -vE '^bindings$|^localsubjectaccessreviews.authorization.k8s.io' | paste -sd ',' -)"
-
-# krew plugins
-alias kctx='kubectl ctx'
-alias  kns='kubectl ns'
-alias   kl='kubectl stern --pod-colors="31,32,33,34,35,36,37"'
-
-# themes
+# kitty themes
 alias gruvbox-dark="kitten @ --to $KITTY_LISTEN_ON set-colors --all ~/.config/kitty/themes/gruvbox-dark.conf"
 alias gruvbox-light="kitten @ --to $KITTY_LISTEN_ON set-colors --all ~/.config/kitty/themes/gruvbox-light.conf"
 alias solarized-dark="kitten @ --to $KITTY_LISTEN_ON set-colors --all ~/.config/kitty/themes/solarized-dark.conf"
