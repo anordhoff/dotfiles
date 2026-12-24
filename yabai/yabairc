@@ -4,6 +4,9 @@
 yabai -m config layout bsp
 yabai -m config auto_balance on
 
+# disable window move feedback until bug that causes it to persist is fixed
+yabai -m config insert_feedback_color none
+
 # padding between windows
 yabai -m config window_gap 16
 

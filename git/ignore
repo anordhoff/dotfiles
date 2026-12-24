@@ -10,4 +10,3 @@ __debug*
 Session.vim
 .DS_Store
 .idea
-**/.claude/settings.local.json

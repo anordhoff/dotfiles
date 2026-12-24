@@ -51,8 +51,6 @@ Disable the default `Minimize` keyboard shortcut (cmd-m) in settings.
 | 3 finger swipe down | browser | tabs right |
 | 3 finger swipe left | kitty | `option-a_p` |
 | 3 finger swipe right | kitty | `option-a_n` |
-| 4 finger swipe up | browser | reopen tab |
-| 4 finger swipe down | browser | close tab |
 | 4 finger swipe down | slack | `command-.` |
 | 4 finger swipe left | | `ctrl-option-shift-]` |
 | 4 finger swipe right | | `ctrl-option-shift-[` |
