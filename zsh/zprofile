@@ -108,7 +108,7 @@ if [[ $OSTYPE =~ "darwin"* ]]; then
   path=($HOMEBREW_PREFIX/opt/openssl@3/bin $path)
 fi
 
-# prepend ~/.local/bin to PATH
+# prepend ~/.local/bin to the very beginning of PATH
 path=(~/.local/bin $path)
 
 
