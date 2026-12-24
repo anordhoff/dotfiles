@@ -1,0 +1,4 @@
+# vim: ft=zsh
+# open ~/notebook/notes.md and set the current working directory
+
+$VISUAL ~/notebook/inbox.md -c 'cd ~/notebook'

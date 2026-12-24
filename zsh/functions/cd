@@ -1,0 +1,5 @@
+# vim: ft=zsh
+# refresh tmux statusline after changing directories
+
+builtin cd $@
+[ -n "$TMUX" ] && tmux refresh-client -S

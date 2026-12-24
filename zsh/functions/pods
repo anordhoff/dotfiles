@@ -1,0 +1,10 @@
+# vim: ft=zsh
+# get all pods running on the same node as the provided pod name
+
+if [ $# -eq 0 ]; then
+  echo "error: pod name must be provided"
+  return 1
+fi
+
+node_name=$(kubectl get pod $1 -o jsonpath='{.spec.nodeName}')
+kubectl get pods --all-namespaces --field-selector spec.nodeName=$node_name ${@:2}

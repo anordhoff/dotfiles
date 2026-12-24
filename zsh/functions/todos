@@ -1,0 +1,4 @@
+# vim: ft=zsh
+# open ~/notebook/todos.md and set the current working directory
+
+$VISUAL ~/notebook/todo.md -c 'cd ~/notebook'
