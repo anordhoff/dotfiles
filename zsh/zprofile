@@ -6,7 +6,7 @@ typeset -U path manpath
 
 
 # --------------------------------------
-# environment variables 
+# environment variables
 # --------------------------------------
 
 # alternative to the slower `eval "$(/opt/homebrew/bin/brew shellenv)`
