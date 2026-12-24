@@ -33,7 +33,7 @@ gsettings set org.gnome.desktop.interface show-battery-percentage true
 gsettings set org.gnome.desktop.screensaver lock-delay 300
 
 # touchpad speed
-gsettings set org.gnome.desktop.peripherals.touchpad speed 0.2
+gsettings set org.gnome.desktop.peripherals.touchpad speed 0.25
 gsettings set org.gnome.desktop.peripherals.mouse double-click 300
 
 # keyboard settings
@@ -50,15 +50,14 @@ gsettings set org.gnome.desktop.peripherals.touchpad disable-while-typing false
 gsettings set org.gnome.shell.keybindings show-screen-recording-ui '[]'
 gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-up '[]'
 gsettings set org.gnome.desktop.wm.keybindings move-to-monitor-down '[]'
+gsettings set org.gnome.desktop.wm.keybindings switch-panels '[]'
+gsettings set org.gnome.desktop.wm.keybindings switch-panels-backward '[]'
 
 # disable default launcher key
 gsettings set org.gnome.mutter overlay-key ''
 
 # disable alternate characters key by setting to menu key
 gsettings set org.gnome.desktop.input-sources xkb-options '["lv3:menu_switch"]'
-
-# disable <super>m shortcut
-gsettings set org.gnome.shell.keybindings toggle-message-tray '["<Super>v"]'
 
 # toggle dark mode
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
@@ -67,7 +66,7 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ binding '<Shift><Control><Alt><Super>m'
 
 # open the application launcher
-gsettings set org.gnome.settings-daemon.plugins.media-keys search '["<Shift><Control><Alt>Tab"]'
+gsettings set org.gnome.settings-daemon.plugins.media-keys search '["<Shift><Control><Alt>BackSpace"]'
 
 # resize window
 gsettings set org.gnome.mutter.keybindings toggle-tiled-left '["<Shift><Control><Alt><Super>n"]'
@@ -78,19 +77,14 @@ gsettings set org.gnome.desktop.wm.keybindings toggle-maximized '["<Shift><Contr
 gsettings set org.gnome.desktop.wm.keybindings close '["<Shift><Control><Alt>q"]'
 
 # lock screen
-gsettings set org.gnome.settings-daemon.plugins.media-keys screensaver '["<Shift><Control><Alt>apostrophe"]'
+gsettings set org.gnome.settings-daemon.plugins.media-keys screensaver '["<Shift><Control><Alt>slash"]'
 
 # switch window
 gsettings set org.gnome.desktop.wm.keybindings switch-windows '["<Shift><Control><Alt>a"]'
-# gsettings set org.gnome.desktop.wm.keybindings switch-windows-backward '["<Shift><Control><Alt><Super>a"]'
 
-# switch workspace
-gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-left '["<Shift><Control><Alt>bracketleft"]'
-gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-right '["<Shift><Control><Alt>bracketright"]'
-
-# move window to workspace
-gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-left '["<Shift><Control><Alt><Super>bracketleft"]'
-gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-right '["<Shift><Control><Alt><Super>bracketright"]'
+# switch to adjacent workspace
+gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-left '["<Shift><Control><Alt>comma"]'
+gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-right '["<Shift><Control><Alt>period"]'
 
 # switch workspace
 gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-1 '["<Shift><Control><Alt>x"]'
@@ -102,6 +96,10 @@ gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-6 '["<Shift><
 gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-7 '["<Shift><Control><Alt>w"]'
 gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-8 '["<Shift><Control><Alt>f"]'
 gsettings set org.gnome.desktop.wm.keybindings switch-to-workspace-9 '["<Shift><Control><Alt>p"]'
+
+# move window to adjacent workspace
+gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-left '["<Shift><Control><Alt><Super>comma"]'
+gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-right '["<Shift><Control><Alt><Super>period"]'
 
 # move window to workspace
 gsettings set org.gnome.desktop.wm.keybindings move-to-workspace-1 '["<Shift><Control><Alt><Super>x"]'

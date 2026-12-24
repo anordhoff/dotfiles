@@ -1,7 +1,7 @@
 [user]
 	name = Aaron Nordhoff
 	email = git@anordhoff.com
-	signingkey = 3C85E9B77ED51BB5
+	signingkey = C85419D9AFA13121
 [core]
 	pager = less -FRX
 	excludesFile = ~/.config/git/ignore

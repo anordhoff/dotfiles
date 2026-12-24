@@ -18,6 +18,9 @@ unsetopt beep
 unsetopt histbeep
 unsetopt listbeep
 
+# disable package install handler when command not found
+unset -f command_not_found_handler
+
 # alert when a command finishes
 precmd() {
   echo -n -e '\a'
