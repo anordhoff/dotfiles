@@ -14,7 +14,9 @@ unsetopt histbeep
 unsetopt listbeep
 
 # disable package install handler when command not found
-unset -f command_not_found_handler
+if [[ $OSTYPE =~ "linux"* ]]; then
+  unset -f command_not_found_handler
+fi
 
 # alert when a command finishes
 precmd() {
